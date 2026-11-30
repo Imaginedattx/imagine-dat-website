@@ -1,6 +1,3 @@
-const blackFridayActive = Date.now() < Date.parse("2026-12-27T00:00:00-06:00");
-const etsyCouponUrl = "https://imaginedattx.etsy.com?coupon=SANTA10";
-const saleMessage = 'Black Friday Sale: Save $10 with <strong>SANTA10</strong> at Etsy checkout through December 26.';
 const shopProducts = [
   [
     "HALLELUJAH | Revelation 19:1 Gildan Sweatshirt",
@@ -8,7 +5,7 @@ const shopProducts = [
     "8e4f7d",
     "8833905822",
     "ru8o",
-    "50",
+    "39",
     "Inspired by the shout of praise in Revelation 19:1, this washed gray Gildan sweatshirt features oversized white HALLELUJAH lettering that stretches across the back and onto the sleeves. The scripture reference sits just below, with small “BUT GOD” lettering near the front neckline and a white cross near the cuff.",
     productDetails([
       ["Style","Faith-inspired sweatshirt with a notched neckline and a statement back graphic"],
@@ -25,7 +22,7 @@ const shopProducts = [
     "c13e96",
     "8884763112",
     "ltzt",
-    "50–$53",
+    "39",
     "A reminder of God’s strength and faithfulness, inspired by Psalm 89:8. This black Gildan sweatshirt features oversized white BUT GOD lettering that stretches across the back and onto the sleeves, with Psalm 89:8 underneath. Small “saved by grace” script sits beside the front neckline, and a white cross accents one cuff.",
     productDetails([
       ["Style","Faith-inspired sweatshirt with a notched front neckline"],
@@ -42,7 +39,7 @@ const shopProducts = [
     "a536d6",
     "8884794786",
     "meqh",
-    "50–$53",
+    "39",
     "Comfort Colors crewneck with Ephesians 2:8–9 on the back."
   ],
   [
@@ -51,7 +48,7 @@ const shopProducts = [
     "2e9abb",
     "8884679002",
     "btm2",
-    "45–$47",
+    "39",
     "A simple reminder to show others the same love Jesus shows us. This soft blue Gildan crewneck features “LOVE LIKE JESUS” repeated in seven rows of white, handwritten-style lettering across the front. It’s an easy layer for Bible study, weekend errands, or coffee with a friend.",
     productDetails([
       ["Style", "Long-sleeve crewneck with a stacked front graphic"],
@@ -68,7 +65,7 @@ const shopProducts = [
     "80ae67",
     "8932461749",
     "2xuk",
-    "45–$47",
+    "25",
     "Celebrate the birth of Jesus with this white long-sleeve tee featuring a hand-drawn-style Nativity scene in blue and golden yellow. The Star of Bethlehem shines above the manger, and “The Greatest Gift of All” is written in navy script underneath. It’s an easy piece to wear for a church Christmas gathering or a family get-together.",
     productDetails([
       ["Style", "Long-sleeve crewneck with a centered Nativity graphic"],
@@ -85,7 +82,7 @@ const shopProducts = [
     "832dbe",
     "8932284807",
     "4jol",
-    "45–$47",
+    "39",
     "Claim your spot on Santa’s list with this white Gildan crewneck. “Santa’s Favorite” is printed across the chest in bold varsity-style lettering, with an arched “Santa’s” and “Favorite” underneath. Choose classic forest green or festive red with a distressed finish.",
     productDetails([
       ["Style", "Long-sleeve crewneck with a centered front graphic"],
@@ -102,7 +99,7 @@ const shopProducts = [
     "321d0e",
     "8884325028",
     "nft6",
-    "45–$47",
+    "39",
     "A jolly, smiling Santa in a simple outline makes this Gildan crewneck easy to wear all season. Choose bright red with a white Santa for a classic Christmas look or heather gray with a red Santa for a more casual feel. The oversized graphic is centered on the front, with Santa’s signature hat, curled mustache, and full beard.",
     productDetails([
       ["Style","Long-sleeve crewneck with a front Santa graphic"],
@@ -119,7 +116,7 @@ const shopProducts = [
     "1ed9f3",
     "8932467629",
     "4hlf",
-    "45–$47",
+    "39",
     "Santa featured on a vintage magazine-style Christmas crewneck."
   ],
   [
@@ -128,7 +125,7 @@ const shopProducts = [
     "42836d",
     "8932472705",
     "dohf",
-    "35",
+    "25",
     "This charcoal gray tee puts a playful spin on the classic Christmas nutcracker. The front graphic features a bright blue uniform with gold accents and leopard-print trim, set against a pink-and-red diamond backdrop. Wear it for a holiday lunch, a Christmas market outing, or a festive shirt day.",
     productDetails([
       ["Style", "Short-sleeve crewneck with a centered nutcracker graphic"],
@@ -145,7 +142,7 @@ const shopProducts = [
     "a622d9",
     "8884706722",
     "mcfk",
-    "35",
+    "25",
     "This bright lime green tee features the Grinch in a Santa hat and pink heart-shaped sunglasses, blowing a big pink bubble. The graphic has a glitter-look finish that adds a little extra sparkle to the design. It’s a fun pick for Christmas movie night, a holiday shirt day, or a casual get-together.",
     productDetails([
       ["Style","Short-sleeve crewneck with a centered front graphic"],
@@ -163,8 +160,6 @@ const frontBackPhotos = {
   "4620509549": "but-god-front-back.jpg",
   "4620520058": "saved-by-grace-front-back.jpg",
 };
-
-const frontPrintSaleIds = new Set(["4620499103","4620499845","4620477467","4620443048","4620507244"]);
 
 function productDetails(rows, suggestions) {
   return `<p>${rows.map(([label, value]) => `
@@ -186,7 +181,7 @@ function productCards(products) {
       <div class="card-media"><img src="${src}" alt="${frontBack ? `Front and back of the ${name}` : name}" ${frontBack ? 'style="object-fit:contain; background:#f4f2ee"' : ""} loading="lazy" decoding="async"></div>
       <div class="card-body">
         <h3>${name}</h3>
-        ${blackFridayActive && frontPrintSaleIds.has(id) ? `<p><del>$45</del> <strong>$35</strong> with SANTA10 · S–XL<br><del>$47</del> <strong>$37</strong> with SANTA10 · 2XL–3XL</p>` : blackFridayActive && frontBackPhotos[id] ? `<p><del>$50</del> <strong>$40</strong> with SANTA10${price === "50" ? "" : " · S–XL<br><del>$53</del> <strong>$43</strong> with SANTA10 · 2XL–3XL"}</p>` : `<p><strong>${price}</strong> on Etsy</p>`}
+        <p><strong>$${price}</strong> on Etsy</p>
         <p>${detail}</p>${styling}
         <a class="btn btn-primary" href="https://www.etsy.com/listing/${id}" target="_blank" rel="noopener noreferrer" aria-label="Buy ${name} on Etsy (opens in a new tab)">Buy on Etsy ↗</a>
       </div>
@@ -201,7 +196,7 @@ const pages = {
     <section class="section"><div class="container"><div class="section-head"><div><div class="eyebrow">Made by Imagine DAT</div><h2>Ideas you can wear, share, and remember.</h2></div><p>From one-of-a-kind gifts to coordinated team and business orders, every project begins with what you want to say.</p></div><div class="cards"><article class="card"><div class="card-media"><img src="assets/custom-basketball-jerseys.jpg" alt="Front and back of custom blue and pink basketball jerseys"></div><div class="card-body"><span class="card-kicker">Apparel</span><h3>Custom team apparel</h3><p>Distinctive uniforms, group gear, and statement pieces designed around your colors and identity.</p></div></article><article class="card"><div class="card-media"><img src="assets/embroidered-longhorn-towels.jpg" alt="White towels personalized with orange names and Longhorn embroidery"></div><div class="card-body"><span class="card-kicker">Embroidery</span><h3>Details with dimension</h3><p>Names, monograms, logos, and appliqué work with a polished, tactile finish.</p></div></article><article class="card"><div class="card-media"><img src="assets/custom-cap-techniques.jpg" alt="Two custom caps featuring a leather patch and embroidery"></div><div class="card-body"><span class="card-kicker">Branding</span><h3>Unexpected possibilities</h3><p>Mix materials and techniques to create merchandise that feels unmistakably yours.</p></div></article></div></div></section>
     <section class="section section-dark"><div class="container"><div class="section-head"><div><div class="eyebrow">More than merchandise</div><h2>Your vision, across every detail.</h2></div><p>Imagine DAT brings design and production together so your project feels intentional from concept through completion.</p></div><div class="service-strip"><div class="service-mini"><b>Design</b><span>Concepts and artwork prepared for the product.</span></div><div class="service-mini"><b>Print</b><span>Apparel and specialty-product applications.</span></div><div class="service-mini"><b>Embroider</b><span>Logos, lettering, appliqué, and personalization.</span></div><div class="service-mini"><b>Engrave</b><span>Precision personalization for suitable materials.</span></div></div></div></section>
     <section class="section"><div class="container"><div class="section-head"><div><div class="eyebrow">Featured work</div><h2>Made for real people and real moments.</h2></div><a class="btn btn-dark" href="gallery.html">Explore the gallery</a></div><div class="showcase"><article class="showcase-item"><img src="assets/campaign-faith-gold.png" alt="Imagine DAT Faith Collection campaign featuring a white Worship sweatshirt"><div class="showcase-copy"><span class="card-kicker">Printed apparel</span><h3>Faith Collection</h3><p>Discover faith-inspired apparel, including our Hallelujah sweatshirt.</p><a class="btn btn-primary" href="https://www.etsy.com/listing/4614336866" target="_blank" rel="noopener noreferrer" title="Opens Etsy in a new tab">Shop Hallelujah on Etsy →</a></div></article><article class="showcase-item"><img src="assets/full-color-dayna-troy-jug.png" alt="White drinkware customized with a full-color Dayna and Troy homesite design"><div class="showcase-copy"><span class="card-kicker">Full color</span><h3>Color that tells the whole story</h3><p>Photos, illustrations, and vibrant artwork applied to compatible drinkware and similar products.</p></div></article></div></div></section>`,
-  shop: `<section class="page-hero"><div class="container"><div class="eyebrow">Shop Imagine DAT</div><h1>Faith &amp; Holiday Apparel</h1><p>Find your design here, then choose your size and color and check out on Etsy.</p>${blackFridayActive ? `<p>${saleMessage}</p><a class="btn btn-primary" href="${etsyCouponUrl}" target="_blank" rel="noopener noreferrer">Shop the Black Friday sale on Etsy ↗</a>` : ""}<p id="checkout-note">Product links open in a new Etsy tab.</p></div></section>
+  shop: `<section class="page-hero"><div class="container"><div class="eyebrow">Shop Imagine DAT</div><h1>Faith &amp; Holiday Apparel</h1><p>Find your design here, then choose your size and color and check out on Etsy.</p><p id="checkout-note">Product links open in a new Etsy tab.</p></div></section>
     <section class="section"><div class="container"><div class="section-head"><h2>Faith Collection</h2></div><div class="cards">${productCards(shopProducts.slice(0,5))}</div></div></section>
     <section class="section"><div class="container"><div class="section-head"><h2>Holiday Collection</h2></div><div class="cards">${productCards(shopProducts.slice(5))}</div></div></section>`,
   about: `<section class="page-hero"><div class="container"><div class="eyebrow">About Imagine DAT</div><h1>Bold ideas.<br><span class="gradient-word">Personal execution.</span></h1><p>Imagine DAT is a Texas-based creative merchandise business bringing together design, print, embroidery, laser personalization, and branded products.</p></div></section><section class="section"><div class="container two-col"><div class="feature-image"><img src="assets/brand-primary.jpg" alt="Imagine DAT primary logo"></div><div><div class="eyebrow">The idea behind the name</div><h2>Imagine it. We help create DAT.</h2><p>The work spans meaningful gifts, team apparel, business merchandise, event pieces, and custom concepts that do not fit neatly into a catalog.</p><p>The multicolor mark reflects that range: energetic, expressive, modern, and open to possibility. The site uses those colors with restraint so the finished work remains the focus.</p><div class="value-list"><div class="value"><b>Creative</b><br><span>Ideas shaped for the product and purpose.</span></div><div class="value"><b>Personal</b><br><span>Details tailored to the person, team, or brand.</span></div><div class="value"><b>Versatile</b><br><span>Multiple techniques under one creative direction.</span></div><div class="value"><b>Texas-based</b><br><span>Made with care and a hands-on approach.</span></div></div></div></div></section>`,
@@ -253,7 +248,7 @@ function contactForm(){return `<form class="form-card" name="contact" method="PO
 
 function shell(page){
   const current = page === "home" ? "index" : page;
-  document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#main">Skip to content</a>${blackFridayActive ? `<div class="announce"><a href="shop.html" style="color:inherit">${saleMessage}</a></div>` : `<div class="announce">Design <span class="dot">•</span> Print <span class="dot">•</span> Embroider <span class="dot">•</span> Laser <span class="dot">—</span> Made personal in Texas</div>`}<header class="site-header"><div class="nav-shell"><a class="brand" href="index.html"><img class="brand-mark" src="assets/brand-monogram.jpg" alt=""><span class="brand-type">IMAGINE <strong>DAT</strong><small>DESIGN · PRINT · EMBROIDER · LASER</small></span></a><button class="menu" aria-expanded="false" aria-label="Open navigation"></button><nav aria-label="Main navigation">${[["index","Home"],["about","About"],["services","Services"],["gallery","Gallery"],["contact","Contact"]].map(([p,n])=>`<a href="${p}.html" ${current===p?'aria-current="page"':''}>${n}</a>`).join("")}<a href="shop.html" ${current==='shop'?'aria-current="page"':''}>Shop</a><a class="mobile-nav-cta" href="quote.html">Request a quote</a></nav><a class="nav-cta" href="quote.html">Request a quote</a></div></header>`);
+  document.body.insertAdjacentHTML("afterbegin",`<a class="skip" href="#main">Skip to content</a><div class="announce">Design <span class="dot">•</span> Print <span class="dot">•</span> Embroider <span class="dot">•</span> Laser <span class="dot">—</span> Made personal in Texas</div><header class="site-header"><div class="nav-shell"><a class="brand" href="index.html"><img class="brand-mark" src="assets/brand-monogram.jpg" alt=""><span class="brand-type">IMAGINE <strong>DAT</strong><small>DESIGN · PRINT · EMBROIDER · LASER</small></span></a><button class="menu" aria-expanded="false" aria-label="Open navigation"></button><nav aria-label="Main navigation">${[["index","Home"],["about","About"],["services","Services"],["gallery","Gallery"],["contact","Contact"]].map(([p,n])=>`<a href="${p}.html" ${current===p?'aria-current="page"':''}>${n}</a>`).join("")}<a href="shop.html" ${current==='shop'?'aria-current="page"':''}>Shop</a><a class="mobile-nav-cta" href="quote.html">Request a quote</a></nav><a class="nav-cta" href="quote.html">Request a quote</a></div></header>`);
   document.getElementById("main").innerHTML=pages[page];
   document.body.insertAdjacentHTML("beforeend",`<section class="cta-band"><div class="container cta-inner"><div><div class="eyebrow">Ready when you are</div><h2>Let’s make something personal.</h2><p>Every email and contact request receives a response within 24 hours.</p></div><a class="btn btn-primary" href="quote.html">Start your project →</a></div></section><footer class="site-footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="index.html"><img class="brand-mark" src="assets/brand-monogram.jpg" alt=""><span class="brand-type">IMAGINE <strong>DAT</strong></span></a><p>Custom merchandise and personalization for meaningful gifts, teams, events, and brands.</p></div><div><b>Explore</b><div class="footer-links"><a href="shop.html" ${current==='shop'?'aria-current="page"':''}>Shop</a><a href="services.html">Products & services</a><a href="gallery.html">Real work</a><a href="about.html">About Imagine DAT</a></div></div><div><b>Start</b><div class="footer-links"><a href="quote.html">Request a quote</a><a href="contact.html">Contact</a></div></div><div><b>Contact</b><div class="footer-links"><span>Tomball, Texas 77377</span><a href="tel:+13462733394">346-273-3394</a><a href="mailto:troyb@imaginedattx.com">troyb@imaginedattx.com</a><span>Mon–Fri · 9 AM–6 PM</span><a href="https://www.instagram.com/imaginedattx" target="_blank" rel="noopener">Instagram @imaginedattx</a><a href="https://www.facebook.com/imaginedattx" target="_blank" rel="noopener">Facebook @imaginedattx</a></div></div></div><div class="footer-bottom"><span>© 2026 Imagine DAT. Made with care in Tomball, Texas.</span><span>Preview redesign · Not connected to the live domain</span></div></div></footer>`);
 }
