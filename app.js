@@ -60,16 +60,16 @@ const shopProducts = [
     ])
   ],
   [
-    "The Greatest Gift of All | Nativity Christmas Long-Sleeve Tee",
+    "The Greatest Gift of All | Nativity Christmas Crewneck Sweatshirt",
     "4620499845",
     "80ae67",
     "8932461749",
     "2xuk",
-    "25",
-    "Celebrate the birth of Jesus with this white long-sleeve tee featuring a hand-drawn-style Nativity scene in blue and golden yellow. The Star of Bethlehem shines above the manger, and “The Greatest Gift of All” is written in navy script underneath. It’s an easy piece to wear for a church Christmas gathering or a family get-together.",
+    "39",
+    "Celebrate the birth of Jesus with this crewneck sweatshirt featuring a hand-drawn-style Nativity scene in blue and golden yellow. The Star of Bethlehem shines above the manger, and “The Greatest Gift of All” is written in navy script underneath. It’s an easy piece to wear for a church Christmas gathering or a family get-together.",
     productDetails([
-      ["Style", "Long-sleeve crewneck with a centered Nativity graphic"],
-      ["Color", "White with blue and golden yellow artwork"],
+      ["Style", "Crewneck sweatshirt with a centered Nativity graphic"],
+      ["Color", "Blue and golden yellow artwork"],
       ["Shop", "Imagine DAT"]
     ], [
       "Layer over a blue-and-white striped collar, as shown, and pair with dark jeans and flats.",
