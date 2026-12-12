@@ -1,5 +1,22 @@
 const shopProducts = [
   [
+    "Fearfully & Wonderfully Made | Psalm 139:14 Red Sweatshirt",
+    "4638438917",
+    "",
+    "",
+    "",
+    "35",
+    "Some reminders deserve the whole back. This vivid red sweatshirt features oversized black FEARFULLY lettering, white “& Wonderfully Made” script, and Psalm 139:14 beneath. A small “BUT GOD…” detail near the front neckline gives you one more reason to turn heads.",
+    productDetails([
+      ["Style", "Long-sleeve sweatshirt with a notched front neckline and statement back graphic"],
+      ["Color", "Red with black and white lettering"],
+      ["Shop", "Customized by Imagine DAT; white collared shirt shown is not included"]
+    ], [
+      "Layer over a crisp white collar, as shown, with jeans and sneakers.",
+      "Pair with black denim and boots and let the message speak for itself."
+    ])
+  ],
+  [
     "HALLELUJAH | Revelation 19:1 Gildan Sweatshirt",
     "4614336866",
     "8e4f7d",
@@ -161,6 +178,10 @@ const frontBackPhotos = {
   "4620520058": "saved-by-grace-front-back.jpg",
 };
 
+const productPhotoURLs = {
+  "4638438917": "https://i.etsystatic.com/68095519/r/il/5d355d/9074748223/il_570xN.9074748223_q3n6.jpg",
+};
+
 function productDetails(rows, suggestions) {
   return `<p>${rows.map(([label, value]) => `
       <span style="display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:.3em">
@@ -175,7 +196,7 @@ function productDetails(rows, suggestions) {
 function productCards(products) {
   return products.map(([name, id, directory, image, suffix, price, detail, styling = ""]) => {
     const frontBack = frontBackPhotos[id];
-    const src = frontBack ? `assets/${frontBack}` : `https://i.etsystatic.com/68095519/r/il/${directory}/${image}/il_600x600.${image}_${suffix}.jpg`;
+    const src = productPhotoURLs[id] || (frontBack ? `assets/${frontBack}` : `https://i.etsystatic.com/68095519/r/il/${directory}/${image}/il_600x600.${image}_${suffix}.jpg`);
     return `
     <article class="card">
       <div class="card-media"><img src="${src}" alt="${frontBack ? `Front and back of the ${name}` : name}" ${frontBack ? 'style="object-fit:contain; background:#f4f2ee"' : ""} loading="lazy" decoding="async"></div>
